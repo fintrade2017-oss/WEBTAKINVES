@@ -1264,7 +1264,125 @@
             .staff-admin__toggle__txt b{max-width:160px}
             .staff-admin__toolbar{justify-content:center;text-align:center}
         }
-    </style>
+    
+    /* ===== VÍDEO DE BIENVENIDA (TATIANAHOLA.MP4) ===== */
+    .btn-video-welcome {
+        background: transparent;
+        color: var(--gold);
+        border: 2px solid var(--gold);
+        font-weight: bold;
+        padding: 12px 30px;
+        border-radius: 4px;
+        transition: all 0.3s;
+    }
+
+    .btn-video-welcome:hover {
+        background: var(--gold);
+        color: var(--black);
+    }
+
+    .welcome-video-overlay {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0, 0, 0, 0.92);
+        z-index: 3000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+    }
+
+    .welcome-video-overlay.open { display: flex; }
+
+    .welcome-video-box {
+        position: relative;
+        width: min(94vw, 840px);
+        max-height: 94vh;
+        background: var(--light-black);
+        border: 1px solid var(--gold);
+        border-radius: 10px;
+        padding: 16px;
+        box-shadow: 0 0 45px rgba(212, 175, 55, 0.25);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        animation: welcomeVideoIn 0.3s ease;
+    }
+
+    @keyframes welcomeVideoIn {
+        from { transform: scale(0.94); opacity: 0; }
+        to   { transform: scale(1);    opacity: 1; }
+    }
+
+    .welcome-video-title {
+        color: var(--gold);
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin: 0;
+        padding-right: 44px;
+    }
+
+    .welcome-video-close {
+        position: absolute;
+        top: 10px;
+        right: 14px;
+        background: transparent;
+        border: none;
+        color: var(--gold);
+        font-size: 1.8rem;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .welcome-video-close:hover { color: var(--white); }
+
+    .welcome-video-frame {
+        position: relative;
+    }
+
+    .welcome-video-frame video {
+        width: 100%;
+        max-height: 70vh;
+        background: #000;
+        border-radius: 6px;
+        display: block;
+    }
+
+    .welcome-video-play {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        background: rgba(18, 18, 18, 0.78);
+        border: 2px solid var(--gold);
+        color: var(--gold);
+        font-size: 1.9rem;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s, background 0.2s;
+    }
+
+    .welcome-video-play:hover {
+        transform: translate(-50%, -50%) scale(1.08);
+        background: var(--gold);
+        color: var(--black);
+    }
+
+    .welcome-video-play.show { display: flex; }
+
+    @media (max-width: 576px) {
+        .welcome-video-box { width: 96vw; padding: 10px; gap: 8px; }
+        .welcome-video-frame video { max-height: 62vh; }
+        .welcome-video-title { font-size: 1rem; padding-right: 36px; }
+        .welcome-video-play { width: 64px; height: 64px; font-size: 1.5rem; }
+        .hero .btn-video-welcome { margin-top: 12px; }
+    }
+</style>
 </head>
 <body>
     <!-- REPRODUCTOR DE MÚSICA -->
@@ -1354,7 +1472,11 @@
             <p data-es="Liderando la Próxima Generación de Inversiones Inmobiliarias Hoteleras Exclusivas" data-en="Leading Next Generation of Exclusive Real Estate Hotel Investments" data-ru="Лидируя в следующем поколении эксклюзивных инвестиций в гостиничную недвижимость" data-zh="引领下一代独家酒店房地产投资">Liderando la Próxima Generación de Inversiones Inmobiliarias Hoteleras Exclusivas</p>
             <p data-es="Transformando Capital en Valor Sostenible y Generacional" data-en="Transforming Capital into Sustainable and Generational Value" data-ru="Преобразование капитала в устойчивую и поколенческую ценность" data-zh="将资本转化为可持续和世代价值">Transformando Capital en Valor Sostenible y Generacional</p>
             <a href="#about" class="btn btn-gold" data-es="Descubrir más" data-en="Discover more" data-ru="Узнать больше" data-zh="了解更多">Descubrir más</a>
-        </div>
+
+            <button type="button" class="btn btn-video-welcome" id="welcomeVideoBtn">
+                <i class="fas fa-video" aria-hidden="true"></i>
+                <span data-es="Vídeo de bienvenida" data-en="Welcome video" data-ru="Видеоприветствие" data-zh="欢迎视频">Vídeo de bienvenida</span>
+            </button>        </div>
     </section>
 
     <!-- About Section -->
@@ -2494,5 +2616,120 @@
         })();
     </script>
     <script src="assets/js/tatiana-bot.js" defer></script>
+
+    <!-- VÍDEO DE BIENVENIDA -->
+    <div class="welcome-video-overlay" id="welcomeVideoOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeVideoTitle">
+        <div class="welcome-video-box">
+            <h2 class="welcome-video-title" id="welcomeVideoTitle" data-es="Bienvenida de Tatiana" data-en="Welcome from Tatiana" data-ru="Приветствие от Татьяны" data-zh="Tatiana 的欢迎致辞">Bienvenida de Tatiana</h2>
+            <button type="button" class="welcome-video-close" id="welcomeVideoClose" aria-label="Cerrar">&times;</button>
+            <div class="welcome-video-frame">
+                <video id="welcomeVideo" controls playsinline preload="metadata">
+                    <source src="video/TATIANAHOLA.MP4" type="video/mp4">
+                    <source src="video/tatianahola.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="welcome-video-play" id="welcomeVideoPlay" aria-label="Reproducir vídeo">
+                    <i class="fas fa-play" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== VÍDEO DE BIENVENIDA (video/TATIANAHOLA.MP4) =====
+        (function () {
+            var overlay = document.getElementById('welcomeVideoOverlay');
+            var video = document.getElementById('welcomeVideo');
+            var playBtn = document.getElementById('welcomeVideoPlay');
+            var closeBtn = document.getElementById('welcomeVideoClose');
+            var openBtn = document.getElementById('welcomeVideoBtn');
+            var bgMusic = document.getElementById('bgMusic');
+            if (!overlay || !video) return;
+
+            var SEEN_KEY = 'takymaWelcomeVideoSeen';
+            var musicWasPlaying = false;
+
+            function txt(es, en, ru, zh) {
+                var lang = 'es';
+                try {
+                    lang = (localStorage.getItem('selectedLanguage') ||
+                            document.documentElement.lang || 'es').toLowerCase().slice(0, 2);
+                } catch (e) { /* localStorage bloqueado */ }
+                if (lang === 'en') return en;
+                if (lang === 'ru') return ru;
+                if (lang === 'zh') return zh;
+                return es;
+            }
+
+            function showPlay(show) {
+                if (playBtn) playBtn.classList.toggle('show', show);
+            }
+
+            function openModal(auto) {
+                overlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+                video.currentTime = 0;
+                showPlay(false);
+                /* Pausar la música de fondo mientras el vídeo está abierto */
+                musicWasPlaying = false;
+                if (bgMusic && !bgMusic.paused) {
+                    musicWasPlaying = true;
+                    bgMusic.pause();
+                }
+                var intent = auto ? false : true;
+                if (intent) {
+                    var p = video.play();
+                    if (p && p.catch) {
+                        p.catch(function () { showPlay(true); });
+                    }
+                } else {
+                    /* Apertura automática: sin gesto del usuario el navegador
+                       bloquea el sonido, así que mostramos el botón de reproducir. */
+                    showPlay(true);
+                }
+            }
+
+            function closeModal() {
+                overlay.classList.remove('open');
+                document.body.style.overflow = '';
+                if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+                video.pause();
+                showPlay(false);
+                if (musicWasPlaying && bgMusic) {
+                    bgMusic.play().catch(function () {});
+                    musicWasPlaying = false;
+                }
+            }
+
+            if (openBtn) openBtn.addEventListener('click', function () { openModal(false); });
+            if (closeBtn) closeBtn.addEventListener('click', closeModal);
+            overlay.addEventListener('click', function (e) {
+                if (e.target === overlay) closeModal();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+            });
+            if (playBtn) {
+                playBtn.addEventListener('click', function () {
+                    playBtn.setAttribute('aria-label', txt('Reproducir vídeo', 'Play video', 'Смотреть видео', '播放视频'));
+                    showPlay(false);
+                    video.currentTime = 0;
+                    var p = video.play();
+                    if (p && p.catch) p.catch(function () { showPlay(true); });
+                });
+            }
+            video.addEventListener('ended', function () { showPlay(true); });
+
+            /* Abrir automáticamente sólo en la primera visita de este navegador */
+            var seen = false;
+            try { seen = localStorage.getItem(SEEN_KEY) === '1'; } catch (e) { /* bloqueado */ }
+            if (!seen) {
+                setTimeout(function () {
+                    openModal(true);
+                    try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) { /* bloqueado */ }
+                }, 1200);
+            }
+        })();
+    </script>
 </body>
 </html>
